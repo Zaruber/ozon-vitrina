@@ -1,0 +1,86 @@
+{
+ "query": "туфли мужские",
+ "cards": [
+  {
+   "id": "c1",
+   "brand": "IERDI",
+   "title": "Туфли из натуральной кожи",
+   "price": "4 663",
+   "old": "13 640",
+   "rating": "4,8",
+   "reviews": "22 082 оценки",
+   "badges": [
+    "ХОРОШАЯ ЦЕНА",
+    "РАСПРОДАЖА"
+   ],
+   "btn": "Сегодня",
+   "photos": [
+    "img/wb/c1.jpg"
+   ],
+   "baked": true
+  },
+  {
+   "id": "mine",
+   "mine": true,
+   "brand": "DAGI DOO",
+   "title": "Туфли кожаные классические",
+   "price": "3 538",
+   "old": "10 000",
+   "rating": "4,7",
+   "reviews": "2 888 оценок",
+   "badges": [
+    "РАСПРОДАЖА"
+   ],
+   "btn": "Завтра",
+   "photos": [
+    "img/wb/01.jpg",
+    "img/wb/02.jpg",
+    "img/wb/03.jpg",
+    "img/wb/04.jpg",
+    "img/wb/05.jpg",
+    "img/wb/06.jpg",
+    "img/wb/07.jpg",
+    "img/wb/08.jpg",
+    "img/wb/09.jpg",
+    "img/wb/10.jpg",
+    "img/wb/11.jpg"
+   ]
+  },
+  {
+   "id": "c3",
+   "stub": true,
+   "brand": "Конкурент 3",
+   "title": "Туфли мужские классические",
+   "price": "3 990",
+   "old": "9 800",
+   "rating": "4,6",
+   "reviews": "5 214 оценок",
+   "badges": [
+    "РАСПРОДАЖА"
+   ],
+   "btn": "Завтра",
+   "photos": [
+    "img/wb/c3.jpg"
+   ],
+   "baked": true
+  },
+  {
+   "id": "c4",
+   "stub": true,
+   "brand": "Конкурент 4",
+   "title": "Туфли из натуральной кожи",
+   "price": "4 290",
+   "old": "11 500",
+   "rating": "4,7",
+   "reviews": "8 937 оценок",
+   "badges": [
+    "ХОРОШАЯ ЦЕНА"
+   ],
+   "btn": "Сегодня",
+   "photos": [
+    "img/wb/c4.jpg"
+   ],
+   "baked": true
+  }
+ ]
+}

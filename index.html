@@ -76,6 +76,43 @@ body.light .strip i{background:#c5cbd3}body.light .strip b{background:#070707}
 .tabs .shareb{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;font-size:15px;font-weight:600}
 .toast{position:fixed;z-index:50;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 32px);background:rgba(43,46,52,.96);color:#fff;font-size:14px;padding:10px 14px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
 .toast.on{opacity:1}
+/* переключатель экранов в нижней панели */
+.tabs div{gap:10px;align-items:center}
+.tabs .scr{width:46px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 13px/1 system-ui;letter-spacing:-.2px;color:#fff;opacity:.45;flex:none;transition:opacity .15s}
+.tabs .scr.on{opacity:1;box-shadow:0 0 0 2px var(--tx)}
+.tabs .so{background:#005bff}.tabs .sw{background:linear-gradient(135deg,#cb11ab,#7a12d6)}
+.tabs .shareb{padding:0 14px;font-size:14px}
+body.wb .page{display:none}.wbp{display:none}body.wb .wbp{display:block}
+/* экран выдачи WB (тёмная тема) */
+.wbp{max-width:480px;margin:0 auto;min-height:100vh;background:#18181a;color:#fff;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.wbh{background:#570391;padding:calc(6px + env(safe-area-inset-top)) 14px 14px;border-radius:0 0 18px 18px}
+.wbh .row{display:flex;align-items:center;height:48px;gap:10px}
+.wbh .row b{flex:1;text-align:center;font-size:18px;font-weight:600}
+.wbh .q{height:46px;border-radius:14px;background:#37363b;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:17px;margin-top:4px}
+.wbh .q span{flex:1}.wbh .q i{width:20px;height:20px;border-radius:50%;background:#a6a5ab;display:grid;place-items:center;color:#37363b;font:700 12px/1 system-ui;font-style:normal}
+.wbg{display:grid;grid-template-columns:1fr 1fr;gap:22px 8px;padding:16px 0 24px}
+.wc{min-width:0}
+.wph{aspect-ratio:3/4;border-radius:18px;background:#2a2a2e}
+.wph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.wov{position:absolute;inset:0;pointer-events:none}
+.wov .sim{position:absolute;left:10px;top:10px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.wov .hrt{position:absolute;right:10px;top:10px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.wov .bdg{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.wov .bdg span{font:600 11px/1 system-ui;letter-spacing:.2px;padding:5px 8px;border-radius:0 10px 10px 0}
+.wov .bdg .g{background:#ffe9fe;color:#ab37ee}.wov .bdg .s{background:linear-gradient(90deg,#ff00ff,#c62bff);color:#fff}
+.wc .dots{margin:5px auto 2px}.wbp .strip i{background:#4a4950}.wbp .strip b{background:#bf77ff}
+.wc .sd{display:flex;justify-content:center;gap:6px;margin:7px 0 2px}.wc .sd i{width:5px;height:5px;border-radius:50%;background:#4a4950}.wc .sd i:first-child{background:#bf77ff}
+.wpad{padding:0 8px}
+.wpr{display:flex;align-items:center;gap:6px;margin-top:6px;white-space:nowrap}
+.wpr b{color:#ff2f5c;font-size:21px;font-weight:600}.wpr s{color:#838297;font-size:15px}
+.wpr .bag{width:20px;height:16px;border-radius:4px;background:#ff2f5c;flex:none}
+.wbr{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:16px}
+.wbr .ck{width:20px;height:20px;border-radius:50%;background:#4eafe7;display:grid;place-items:center;flex:none}
+.wtl{font-size:15px;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrt{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden}.wrt svg{flex:none}.wrt small{overflow:hidden;text-overflow:ellipsis}.wrt small{color:#8e8e99;font-size:15px}
+.wbt{margin:12px 8px 0;height:46px;border-radius:16px;background:#b52fff;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:600}
+.wph .it.add{background:#2a2a2e}.wph .it.add button{border-color:#8e8e99;color:#bf77ff}
+.wbp .tag{display:none}.showtags .wbp .tag{display:block}
 </style>
 </head>
 <body>
@@ -98,7 +135,8 @@ body.light .strip i{background:#c5cbd3}body.light .strip b{background:#070707}
  <div class="w" id="w"><p style="padding:30px 8px;color:var(--sec)">Загружаю…</p></div>
  <div class="grid" id="grid"></div>
 </div>
-<nav class="tabs"><div><button class="shareb" id="shareb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Скопировать расстановку</button></div></nav>
+<div class="wbp" id="wbp"><p style="padding:40px 16px;color:#8e8e99">Загружаю…</p></div>
+<nav class="tabs"><div><button class="scr so on" data-scr="ozon" aria-label="Витрина Ozon">Ozon</button><button class="shareb" id="shareb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Скопировать расстановку</button><button class="scr sw" data-scr="wb" aria-label="Выдача WB">WB</button></div></nav>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="bg"></div><div class="pn" id="pn"></div></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -120,6 +158,7 @@ const cur = n => D.current[n] || '';
 const BAN = ['b1','b2','b3','b4'], TILES = ['t1a','t1b','t2a','t2b'];
 // слайды окошка: своё текущее → варианты → остальные текущие → свои загруженные
 function slides(k, isTile){
+  if (k === 'wb') return [...mine().photos.map((src, i) => ({src, label:'фото ' + (i + 1)})), ...(own.wb || []).map(u => ({src:u, label:'своя'}))];
   const L = [{src:cur(k), label:'текущий'}];
   if (!isTile) D.variants.forEach(v => L.push({src:v.src, label:v.group + ' · ' + v.label}));
   if (isTile) (D.tiles||[]).forEach(v => L.push({src:v.src, label:v.group + ' · ' + v.label}));
@@ -140,13 +179,71 @@ function render(){
     ? `<div class="sec"><div class="r2">${b.cur.map(c => car(c, 'tile', true)).join('')}</div></div>`
     : car(b.cur, 'mban', false)).join('');
   document.getElementById('grid').innerHTML = GOODS.map(g => `<div class="card"><div class="ph" style="background-image:url('${esc(cur(g[0]))}')"></div><b>${g[1]} ₽</b><p>${esc(g[2])}</p><div class="btn">Завтра</div></div>`).join('');
-  requestAnimationFrame(() => document.querySelectorAll('.slot[data-k]').forEach(s => {
-    const c = s.querySelector('.car'), n = c.children.length - 1, i = Math.min(pos[s.dataset.k] || 0, n - 1);
-    c.scrollLeft = i * c.clientWidth; dots(s);
-    let t; let raf = 0; c.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; dots(s); }); clearTimeout(t); t = setTimeout(() => {
-      pos[s.dataset.k] = Math.round(c.scrollLeft / c.clientWidth); save(); }, 150); }, {passive:true});
-  }));
+  requestAnimationFrame(() => bind(document.getElementById('w')));
 }
+// карусели внутри root: выставить сохранённую позицию, точки, слушать свайп
+function bind(root){
+  root.querySelectorAll('.slot[data-k]').forEach(s => {
+    const c = s.querySelector('.car'); if (!c) return;
+    restore(s);
+    let t; let raf = 0; c.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; dots(s); }); clearTimeout(t); t = setTimeout(() => {
+      if (!c.clientWidth) return; pos[s.dataset.k] = Math.round(c.scrollLeft / c.clientWidth); save(); }, 150); }, {passive:true});
+  });
+}
+function restore(s){
+  const c = s.querySelector('.car'), n = c.children.length - 1, i = Math.min(pos[s.dataset.k] || 0, n - 1);
+  c.scrollLeft = i * c.clientWidth; dots(s);
+}
+// ——— экран «выдача WB» (данные — wb.json; карточка mine:true листается, остальные — конкуренты) ———
+let W = {query:'', cards:[]};
+const mine = () => W.cards.find(c => c.mine) || {photos:[]};
+const IC = {
+  back:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sort:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>',
+  filt:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="15" cy="6" r="2.2" fill="#570391"/><circle cx="8" cy="12" r="2.2" fill="#570391"/><circle cx="16" cy="18" r="2.2" fill="#570391"/></svg>',
+  find:'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#a6a5ab" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="#a6a5ab" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  sim:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="14" r="5.5"/><circle cx="13" cy="11" r="5.5"/><path d="M19 2.5v4M17 4.5h4" stroke-linecap="round"/></svg>',
+  heart:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.2 12 20 12 20z"/></svg>',
+  check:'<svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  star:'<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#feb422" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>',
+  cart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h3l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4" fill="#fff"/><circle cx="17" cy="19" r="1.4" fill="#fff"/></svg>'};
+function wcard(c){
+  // baked:true — значки и плашки уже есть на фото (кроп со скриншота), свои не рисуем
+  const ov = c.baked ? '' : `<div class="wov"><span class="sim">${IC.sim}</span><span class="hrt">${IC.heart}</span><div class="bdg">${(c.badges || []).map(b =>
+    `<span class="${/ЦЕНА/.test(b) ? 'g' : 's'}">${esc(b)}</span>`).join('')}</div></div>`;
+  let ph;
+  if (c.mine){
+    const L = slides('wb');
+    ph = `<div class="cell"><div class="slot wph" data-k="wb"><div class="car">${L.map((x, i) =>
+      `<div class="it"><img alt="" ${i > 1 ? 'loading="lazy" ' : ''}src="${esc(x.src)}"><div class="tag">${esc(x.label)}</div></div>`).join('')}
+      <div class="it add"><button data-up="wb">+ своя картинка</button></div></div>${ov}</div><div class="dots"></div></div>`;
+  } else {
+    ph = `<div class="slot wph"><img alt="" src="${esc((c.photos || [])[0] || '')}">${ov}</div><div class="sd">${'<i></i>'.repeat(5)}</div>`;
+  }
+  return `<div class="wc">${ph}<div class="wpad">
+    <div class="wpr"><span class="bag"></span><b>${esc(c.price)} ₽</b>${c.old ? `<s>${esc(c.old)} ₽</s>` : ''}</div>
+    <div class="wbr"><span class="ck">${IC.check}</span>${esc(c.brand)}</div>
+    <div class="wtl">${esc(c.title)}</div>
+    <div class="wrt">${IC.star}${esc(c.rating)} <small>· ${esc(c.reviews)}</small></div></div>
+    <div class="wbt">${IC.cart}${esc(c.btn || 'Завтра')}</div></div>`;
+}
+function renderWB(){
+  const el = document.getElementById('wbp');
+  el.innerHTML = `<div class="wbh"><div class="row">${IC.back}<b>Поиск</b>${IC.sort}${IC.filt}</div>
+    <div class="q">${IC.find}<span>${esc(W.query)}</span><i>×</i></div></div>
+    <div class="wbg">${W.cards.map(wcard).join('')}</div>`;
+  requestAnimationFrame(() => bind(el));
+}
+// переключение экранов Ozon / WB (запоминается на телефоне)
+let scr = localStorage.getItem('vitrina-scr') === 'wb' ? 'wb' : 'ozon';
+function show(s){
+  scr = s; try { localStorage.setItem('vitrina-scr', s); } catch(e) {}
+  document.body.classList.toggle('wb', s === 'wb');
+  document.querySelectorAll('.tabs .scr').forEach(b => b.classList.toggle('on', b.dataset.scr === s));
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => document.querySelectorAll(s === 'wb' ? '#wbp .slot[data-k]' : '#w .slot[data-k]').forEach(restore));
+}
+document.querySelectorAll('.tabs .scr').forEach(b => b.onclick = () => show(b.dataset.scr));
 // точки как в приложениях: окно из 5 точек едет за пальцем, белый индикатор плавно ходит между ними
 const STEP = 11;
 function dots(s){
@@ -184,28 +281,31 @@ pn.addEventListener('change', e => {
 });
 pn.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return close();
-  if (e.target.closest('[data-reset]')) { pos = {}; save(); render(); return close(); }
+  if (e.target.closest('[data-reset]')) { pos = {}; save(); render(); renderWB(); return close(); }
 });
 sheet.querySelector('.bg').onclick = close;
-document.getElementById('w').addEventListener('click', e => { const u = e.target.closest('[data-up]'); if (!u) return;
-  target = u.dataset.up; const f = document.getElementById('file'); f.value = ''; f.click(); });
+['w', 'wbp'].forEach(id => document.getElementById(id).addEventListener('click', e => { const u = e.target.closest('[data-up]'); if (!u) return;
+  target = u.dataset.up; const f = document.getElementById('file'); f.value = ''; f.click(); }));
 document.getElementById('file').onchange = e => { const f = e.target.files[0]; if (!f || !f.type.startsWith('image/')) return;
   (own[target] = own[target] || []).push(URL.createObjectURL(f));
-  pos[target] = slides(target, TILES.includes(target)).length - 1; render(); };
+  pos[target] = slides(target, TILES.includes(target)).length - 1; target === 'wb' ? renderWB() : render(); };
 document.getElementById('menu').onclick = openMenu;
-// ссылка с расстановкой: #s=b1:v03,t1a:tv2 — слот:имя картинки (img/<имя>.jpg); слоты без записи = текущий
-const SLOTS = [...BAN, ...TILES], fname = src => String(src).replace(/^img\//, '').replace(/\.jpg$/, '');
+// ссылка с расстановкой: #s=b1:v03,t1a:tv2,wb:03,scr:wb — слот:имя картинки (img/<имя>.jpg; для wb — img/wb/<имя>.jpg);
+// слоты без записи = первый слайд; scr:wb — открыть экран WB (без scr — Ozon)
+const SLOTS = [...BAN, ...TILES, 'wb'], fname0 = src => String(src).replace(/^img\//, '').replace(/\.jpg$/, '');
+const nameOf = (k, src) => k === 'wb' ? fname0(src).replace(/^wb\//, '') : fname0(src);
 const toastEl = document.getElementById('toast'); let tt;
 function toast(m){ toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2600); }
 function layoutHash(){
   const parts = []; let ownSkipped = false;
   SLOTS.forEach(k => {
     const c = document.querySelector(`.slot[data-k="${k}"] .car`); if (!c) return;
-    const L = slides(k, TILES.includes(k)), i = Math.min(Math.round(c.scrollLeft / (c.clientWidth || 1)), L.length - 1);
+    const L = slides(k, TILES.includes(k)), i = Math.min(c.clientWidth ? Math.round(c.scrollLeft / c.clientWidth) : (pos[k] || 0), L.length - 1);  // скрытый экран — из сохранённой позиции
     if (i <= 0) return;
     if (L[i].label === 'своя') { ownSkipped = true; return; }
-    parts.push(k + ':' + encodeURIComponent(fname(L[i].src)));
+    parts.push(k + ':' + encodeURIComponent(nameOf(k, L[i].src)));
   });
+  if (scr === 'wb') parts.push('scr:wb');
   return {hash: parts.length ? '#s=' + parts.join(',') : '#s=', ownSkipped};
 }
 function copyText(t){
@@ -233,19 +333,25 @@ document.getElementById('shareb').onclick = share;
 // при открытии ссылки — расставить слайды из неё (важнее сохранённых на телефоне)
 function applyHash(){
   const m = location.hash.match(/^#s=(.*)$/); if (!m) return false;
-  const np = {};
+  const np = {}; let s2 = 'ozon';
   m[1].split(',').filter(Boolean).forEach(pair => {
-    const [k, v] = pair.split(':'); if (!SLOTS.includes(k) || !v) return;
+    const [k, v] = pair.split(':');
+    if (k === 'scr') { if (v === 'wb') s2 = 'wb'; return; }
+    if (!SLOTS.includes(k) || !v) return;
     let name; try { name = decodeURIComponent(v); } catch(e) { return; }
-    const i = slides(k, TILES.includes(k)).findIndex(x => fname(x.src) === name);
+    const i = slides(k, TILES.includes(k)).findIndex(x => nameOf(k, x.src) === name);
     if (i > 0) np[k] = i;
   });
-  pos = np; save();
+  pos = np; save(); scr = s2;
   history.replaceState(null, '', location.pathname + location.search);
   return true;
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-fetch('variants.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(j => { D = j; const fromLink = applyHash(); render(); if (fromLink) toast('Открыта расстановка из ссылки'); })
+const getJ = f => fetch(f + '?t=' + Date.now(), {cache:'no-store'}).then(r => r.json());
+Promise.all([getJ('variants.json'), getJ('wb.json').catch(() => null)]).then(([j, w]) => {
+  D = j; if (w) W = w;
+  const fromLink = applyHash(); render(); renderWB(); show(scr);
+  if (fromLink) toast('Открыта расстановка из ссылки'); })
   .catch(() => { document.getElementById('w').innerHTML = '<p style="padding:30px 0;color:#c00">Не удалось загрузить баннеры.</p>'; });
 }
 </script>
