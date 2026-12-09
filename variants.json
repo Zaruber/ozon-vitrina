@@ -249,5 +249,139 @@
    "label": "кроссовки · травертин",
    "src": "img/tv5.jpg"
   }
+ ],
+ "logos": [
+  {
+   "id": "f1",
+   "group": "M2a на фактуре",
+   "label": "кожа, кремовая печать",
+   "src": "img/logo/f1.jpg"
+  },
+  {
+   "id": "f2",
+   "group": "M2a на фактуре",
+   "label": "кожа, слепое тиснение",
+   "src": "img/logo/f2.jpg"
+  },
+  {
+   "id": "f3",
+   "group": "M2a на фактуре",
+   "label": "кожа, золотая фольга",
+   "src": "img/logo/f3.jpg"
+  },
+  {
+   "id": "f4",
+   "group": "M2a на фактуре",
+   "label": "бархат, латунь",
+   "src": "img/logo/f4.jpg"
+  },
+  {
+   "id": "f5",
+   "group": "M2a на фактуре",
+   "label": "твид, вышивка",
+   "src": "img/logo/f5.jpg"
+  },
+  {
+   "id": "f6",
+   "group": "M2a на фактуре",
+   "label": "бумага, letterpress",
+   "src": "img/logo/f6.jpg"
+  },
+  {
+   "id": "m2a",
+   "group": "Логотип v2",
+   "label": "аватар шов",
+   "src": "img/logo/m2a.jpg"
+  },
+  {
+   "id": "m1",
+   "group": "Логотип v2",
+   "label": "объёмные ступени",
+   "src": "img/logo/m1.jpg"
+  },
+  {
+   "id": "m1a",
+   "group": "Логотип v2",
+   "label": "аватар ступени",
+   "src": "img/logo/m1a.jpg"
+  },
+  {
+   "id": "m2",
+   "group": "Логотип v2",
+   "label": "тиснение шов",
+   "src": "img/logo/m2.jpg"
+  },
+  {
+   "id": "m3",
+   "group": "Логотип v2",
+   "label": "ковёр",
+   "src": "img/logo/m3.jpg"
+  },
+  {
+   "id": "m4",
+   "group": "Логотип v2",
+   "label": "восхождение",
+   "src": "img/logo/m4.jpg"
+  },
+  {
+   "id": "m5",
+   "group": "Логотип v2",
+   "label": "рельеф DD",
+   "src": "img/logo/m5.jpg"
+  },
+  {
+   "id": "m6",
+   "group": "Логотип v2",
+   "label": "латунь фаска DD",
+   "src": "img/logo/m6.jpg"
+  },
+  {
+   "id": "m6a",
+   "group": "Логотип v2",
+   "label": "аватар латунь DD",
+   "src": "img/logo/m6a.jpg"
+  },
+  {
+   "id": "l1",
+   "group": "Логотип v1",
+   "label": "двойная линия",
+   "src": "img/logo/l1.jpg"
+  },
+  {
+   "id": "l2",
+   "group": "Логотип v1",
+   "label": "гравюра",
+   "src": "img/logo/l2.jpg"
+  },
+  {
+   "id": "l3",
+   "group": "Логотип v1",
+   "label": "медальон",
+   "src": "img/logo/l3.jpg"
+  },
+  {
+   "id": "l4",
+   "group": "Логотип v1",
+   "label": "латунь",
+   "src": "img/logo/l4.jpg"
+  },
+  {
+   "id": "l5",
+   "group": "Логотип v1",
+   "label": "монограмма",
+   "src": "img/logo/l5.jpg"
+  },
+  {
+   "id": "l6",
+   "group": "Логотип v1",
+   "label": "знак аватар",
+   "src": "img/logo/l6.jpg"
+  },
+  {
+   "id": "l6b",
+   "group": "Логотип v1",
+   "label": "знак латунь",
+   "src": "img/logo/l6b.jpg"
+  }
  ]
 }

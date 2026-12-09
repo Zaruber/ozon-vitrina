@@ -39,6 +39,7 @@ svg{display:block}
 .it{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
 .it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .it.add{display:grid;place-items:center;background:var(--el)}.it.add button{padding:12px 16px;border-radius:12px;border:1px dashed var(--sec);color:var(--blue);font-weight:600}
+.lgw{flex:none;width:64px}.av.slot{position:relative;overflow:hidden}.av .tag{display:none!important}.av .it.add button{padding:6px 10px;font-size:18px}.lgw .dots{margin:4px auto 0}
 .dots{height:11px;margin:3px auto 4px;overflow:hidden;position:relative}.strip{position:absolute;left:0;top:0;display:flex;will-change:transform}.strip i{flex:none;width:5px;height:5px;margin:3px;border-radius:50%;background:#5d6168;transition:transform .2s}.strip b{position:absolute;left:0;top:0;width:5px;height:5px;margin:3px;border-radius:50%;background:#fff;will-change:transform}
 body.light .strip i{background:#c5cbd3}body.light .strip b{background:#070707}
 .mban{aspect-ratio:686/290;margin:0 8px}.tile{aspect-ratio:1}
@@ -122,7 +123,7 @@ body.wb .page{display:none}.wbp{display:none}body.wb .wbp{display:block}
    <span class="s"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Искать в Магазине</span>
    <button class="ic" id="menu" aria-label="Настройки"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13 5l8 7-8 7v-4c-5 0-8 1.5-10 5 0-6 3-10 10-11z"/></svg></button>
    <span class="ic" style="color:#f6408d"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg></span></div>
-  <div class="head"><div class="av" id="logo"></div><div><div class="nm">DAGI DOO <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill="#8b7bff" d="M3 8l4.5 3L12 4l4.5 7L21 8l-2 11H5z"/></svg></div><div class="sub">Магазин</div></div>
+  <div class="head"><div class="lgw"><div class="av slot" data-k="logo" id="logo"></div><div class="dots"></div></div><div><div class="nm">DAGI DOO <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill="#8b7bff" d="M3 8l4.5 3L12 4l4.5 7L21 8l-2 11H5z"/></svg></div><div class="sub">Магазин</div></div>
    <span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".35"/><rect x="11" y="10" width="2" height="7" rx="1" fill="var(--card)"/><circle cx="12" cy="7.3" r="1.3" fill="var(--card)"/></svg></span></div>
   <div class="stats">
    <div><b><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill="#f5a623" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>4,8</b><small>7939 отзывов</small></div>
@@ -158,6 +159,7 @@ const cur = n => D.current[n] || '';
 const BAN = ['b1','b2','b3','b4'], TILES = ['t1a','t1b','t2a','t2b'];
 // слайды окошка: своё текущее → варианты → остальные текущие → свои загруженные
 function slides(k, isTile){
+  if (k === 'logo') return [{src:cur('logo'), label:'текущий'}, ...(D.logos || []).map(v => ({src:v.src, label:v.group + ' · ' + v.label})), ...(own.logo || []).map(u => ({src:u, label:'своя'}))];
   if (k === 'wb') return [...mine().photos.map((src, i) => ({src, label:'фото ' + (i + 1)})), ...(own.wb || []).map(u => ({src:u, label:'своя'}))];
   const L = [{src:cur(k), label:'текущий'}];
   if (!isTile) D.variants.forEach(v => L.push({src:v.src, label:v.group + ' · ' + v.label}));
@@ -174,7 +176,10 @@ function car(k, cls, isTile){
     <div class="safe"></div></div><div class="dots"></div></div>`;
 }
 function render(){
-  document.getElementById('logo').style.backgroundImage = `url('${cur('logo')}')`;
+  const lg = document.getElementById('logo'), LL = slides('logo');
+  lg.innerHTML = `<div class="car">${LL.map((x, i) => `<div class="it"><img alt="" ${i > 1 ? 'loading="lazy" ' : ''}src="${esc(x.src)}"><div class="tag">${esc(x.label)}</div></div>`).join('')}<div class="it add"><button data-up="logo">+</button></div></div>`;
+  const ld = lg.parentElement.querySelector('.dots'); ld.innerHTML = ''; ld.removeAttribute('style');
+  requestAnimationFrame(() => bind(lg.parentElement));
   document.getElementById('w').innerHTML = LAYOUT.map(b => Array.isArray(b.cur)
     ? `<div class="sec"><div class="r2">${b.cur.map(c => car(c, 'tile', true)).join('')}</div></div>`
     : car(b.cur, 'mban', false)).join('');
@@ -292,7 +297,7 @@ document.getElementById('file').onchange = e => { const f = e.target.files[0]; i
 document.getElementById('menu').onclick = openMenu;
 // ссылка с расстановкой: #s=b1:v03,t1a:tv2,wb:03,scr:wb — слот:имя картинки (img/<имя>.jpg; для wb — img/wb/<имя>.jpg);
 // слоты без записи = первый слайд; scr:wb — открыть экран WB (без scr — Ozon)
-const SLOTS = [...BAN, ...TILES, 'wb'], fname0 = src => String(src).replace(/^img\//, '').replace(/\.jpg$/, '');
+const SLOTS = ['logo', ...BAN, ...TILES, 'wb'], fname0 = src => String(src).replace(/^img\//, '').replace(/\.jpg$/, '');
 const nameOf = (k, src) => k === 'wb' ? fname0(src).replace(/^wb\//, '') : fname0(src);
 const toastEl = document.getElementById('toast'); let tt;
 function toast(m){ toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2600); }
