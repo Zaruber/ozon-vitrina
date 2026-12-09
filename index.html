@@ -133,7 +133,7 @@ function car(k, cls, isTile){
   return `<div class="slot ${cls}" data-k="${k}"><div class="car">${L.map((x, i) =>
     `<div class="it"><img alt="" ${i > 1 ? 'loading="lazy" ' : ''}src="${esc(x.src)}"><div class="tag">${esc(x.label)}</div></div>`).join('')}
     <div class="it add"><button data-up="${k}">+ своя картинка</button></div></div>
-    <div class="safe"></div></div>${isTile ? '' : '<div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>'}`;
+    <div class="safe"></div></div><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>`;
 }
 function render(){
   document.getElementById('logo').style.backgroundImage = `url('${cur('logo')}')`;
