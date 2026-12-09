@@ -36,7 +36,8 @@ svg{display:block}
 .slot img{display:block;width:100%;height:100%;object-fit:cover}
 .car{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .car::-webkit-scrollbar{display:none}
-.it{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.it{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .it.add{display:grid;place-items:center;background:var(--el)}.it.add button{padding:12px 16px;border-radius:12px;border:1px dashed var(--sec);color:var(--blue);font-weight:600}
 .cnt{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.55);color:#fff;font:600 10px/1 system-ui;padding:4px 6px;border-radius:8px;pointer-events:none}
 .mban{aspect-ratio:686/290;margin:0 8px}.tile{aspect-ratio:1}
@@ -178,7 +179,7 @@ document.getElementById('file').onchange = e => { const f = e.target.files[0]; i
   pos[target] = slides(target, TILES.includes(target)).length - 1; render(); };
 document.getElementById('menu').onclick = openMenu;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-fetch('variants.json').then(r => r.json()).then(j => { D = j; render(); })
+fetch('variants.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(j => { D = j; render(); })
   .catch(() => { document.getElementById('w').innerHTML = '<p style="padding:30px 0;color:#c00">Не удалось загрузить баннеры.</p>'; });
 }
 </script>
