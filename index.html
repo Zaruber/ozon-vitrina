@@ -39,7 +39,7 @@ svg{display:block}
 .it{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
 .it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .it.add{display:grid;place-items:center;background:var(--el)}.it.add button{padding:12px 16px;border-radius:12px;border:1px dashed var(--sec);color:var(--blue);font-weight:600}
-.dots{display:flex;justify-content:center;gap:5px;padding:2px 0 4px}.dots i{width:5px;height:5px;border-radius:50%;background:#5d6168}.dots i.on{background:#fff}
+.dots{display:flex;justify-content:center;gap:5px;padding:2px 0 4px}.dots{min-height:11px}.dots i{width:5px;height:5px;border-radius:50%;background:#5d6168;transition:background .15s}.dots i.on{background:#fff}
 body.light .dots i{background:#c5cbd3}body.light .dots i.on{background:#070707}
 .mban{aspect-ratio:686/290;margin:0 8px}.tile{aspect-ratio:1}
 .slot .safe{position:absolute;inset:8%;border:1px dashed var(--pink);display:none;pointer-events:none}
@@ -133,7 +133,7 @@ function car(k, cls, isTile){
   return `<div class="cell"><div class="slot ${cls}" data-k="${k}"><div class="car">${L.map((x, i) =>
     `<div class="it"><img alt="" ${i > 1 ? 'loading="lazy" ' : ''}src="${esc(x.src)}"><div class="tag">${esc(x.label)}</div></div>`).join('')}
     <div class="it add"><button data-up="${k}">+ своя картинка</button></div></div>
-    <div class="safe"></div></div><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>`;
+    <div class="safe"></div></div><div class="dots"></div></div>`;
 }
 function render(){
   document.getElementById('logo').style.backgroundImage = `url('${cur('logo')}')`;
@@ -143,10 +143,18 @@ function render(){
   document.getElementById('grid').innerHTML = GOODS.map(g => `<div class="card"><div class="ph" style="background-image:url('${esc(cur(g[0]))}')"></div><b>${g[1]} ₽</b><p>${esc(g[2])}</p><div class="btn">Завтра</div></div>`).join('');
   requestAnimationFrame(() => document.querySelectorAll('.slot[data-k]').forEach(s => {
     const c = s.querySelector('.car'), n = c.children.length - 1, i = Math.min(pos[s.dataset.k] || 0, n - 1);
-    c.scrollLeft = i * c.clientWidth;
-    let t; c.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+    c.scrollLeft = i * c.clientWidth; dots(s);
+    let t; c.addEventListener('scroll', () => { dots(s); clearTimeout(t); t = setTimeout(() => {
       pos[s.dataset.k] = Math.round(c.scrollLeft / c.clientWidth); save(); }, 150); }, {passive:true});
   }));
+}
+// 5 точек: у краёв активная точка ездит, в середине ленты стоит по центру
+function dots(s){
+  const c = s.querySelector('.car'), n = c.children.length, i = Math.max(0, Math.min(n - 1, Math.round(c.scrollLeft / c.clientWidth)));
+  const m = Math.min(n, 5), a = n <= 5 ? i : i < 2 ? i : i > n - 3 ? 4 - (n - 1 - i) : 2;
+  const d = s.parentElement.querySelector('.dots'), key = m + ':' + a;
+  if (d.dataset.k === key) return; d.dataset.k = key;
+  d.innerHTML = Array.from({length:m}, (_, j) => `<i${j === a ? ' class="on"' : ''}></i>`).join('');
 }
 const sheet = document.getElementById('sheet'), pn = document.getElementById('pn');
 const close = () => sheet.classList.remove('open');
