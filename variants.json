@@ -32,6 +32,36 @@
    "src": "img/v01.jpg"
   },
   {
+   "id": "vo0",
+   "group": "Осень old money v11",
+   "label": "туман в саду",
+   "src": "img/vo0.jpg"
+  },
+  {
+   "id": "vo1",
+   "group": "Осень old money v11",
+   "label": "библиотека",
+   "src": "img/vo1.jpg"
+  },
+  {
+   "id": "vo2",
+   "group": "Осень old money v11",
+   "label": "пикник у машины",
+   "src": "img/vo2.jpg"
+  },
+  {
+   "id": "vo3",
+   "group": "Осень old money v11",
+   "label": "твид и вельвет",
+   "src": "img/vo3.jpg"
+  },
+  {
+   "id": "vo4",
+   "group": "Осень old money v11",
+   "label": "вереск",
+   "src": "img/vo4.jpg"
+  },
+  {
    "id": "va0",
    "group": "Осенняя подборка · кроссовки",
    "label": "травертин",
