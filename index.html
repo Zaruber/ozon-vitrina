@@ -3,67 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1e2025">
 <title>Витрина магазина — мобильный шаблон</title>
 <style>
-/* Шаблон мобильной страницы магазина на Ozon: нажмите на баннер, чтобы подставить вариант или свою картинку */
+/* Шаблон мобильной страницы магазина на Ozon (тёмная тема по умолчанию, как в приложении) */
+:root{--bg:#0e0f12;--card:#1e2025;--el:#2b2e34;--tx:#fff;--sec:#8e949c;--line:#33363d;--blue:#005bff;--pink:#f91155}
+body.light{--bg:#f2f3f5;--card:#fff;--el:#f2f5f9;--tx:#070707;--sec:#707f8d;--line:#e6e9ee}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-body{background:#fff;color:#070707;font:15px/1.4 -apple-system,"SF Pro Text",Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+body{background:var(--bg);color:var(--tx);font:15px/1.35 -apple-system,"SF Pro Text",Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.page{max-width:480px;margin:0 auto}
-.nav{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#fff}
-.nav .back{font-size:26px;line-height:1;color:#005bff;width:20px}
-.nav .s{flex:1;height:38px;border-radius:12px;background:#f2f5f9;display:flex;align-items:center;padding:0 12px;font-size:14px;color:#8b95a1}
-.nav .tg{height:38px;padding:0 10px;border-radius:12px;background:#f2f5f9;font-size:13px;font-weight:600;color:#005bff}
-.head{display:flex;gap:12px;align-items:center;padding:12px 16px}
-.av{width:56px;height:56px;border-radius:14px;background:#eef1f5 center/cover;flex:none}
-.nm{font-weight:700;font-size:20px}.sub{font-size:13px;color:#707f8d}
-.btns{display:flex;gap:8px;padding:0 16px 12px}.btns span{flex:1;text-align:center;border-radius:12px;padding:10px;font-weight:600;font-size:14px;background:#f2f5f9}.btns .p{background:#005bff;color:#fff}
-.w{display:flex;flex-direction:column;gap:8px;padding:0 16px 10px}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.slot{position:relative;overflow:hidden;border-radius:12px;background:#eef1f5;cursor:pointer}
+svg{display:block}
+.page{max-width:480px;margin:0 auto;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.top{background:var(--card);border-radius:0 0 22px 22px;padding:calc(8px + env(safe-area-inset-top)) 12px 12px}
+.nav{display:flex;gap:10px;align-items:center;height:48px}
+.nav .s{flex:1;height:44px;border-radius:12px;background:var(--el);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:16px;color:var(--sec)}
+.ic{width:28px;height:28px;display:grid;place-items:center;color:var(--sec)}
+.head{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.av{width:64px;height:64px;border-radius:14px;background:#000 center/cover;flex:none}
+.nm{font-weight:700;font-size:16px;display:flex;align-items:center;gap:4px}.sub{font-size:13px;color:var(--sec);margin-top:2px}
+.head .i{margin-left:auto;color:var(--sec)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:14px 0 12px}
+.stats b{display:flex;justify-content:center;align-items:center;gap:4px;font-size:16px}.stats small{display:block;font-size:12px;color:var(--sec);margin-top:4px}
+.cat{display:flex;gap:8px}.cat span{height:48px;border-radius:12px;background:var(--el);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.cat span:first-child{flex:1}.cat span:last-child{width:48px;color:var(--sec)}
+.bonus{display:flex;gap:14px;align-items:center;margin:6px 8px 0;padding:14px 16px;border-radius:16px;background:var(--card)}
+.bonus .bi{width:24px;height:24px;border-radius:7px;background:#7b61ff;flex:none}
+.bonus b{font-weight:500;font-size:16px}.bonus small{display:block;color:var(--sec);font-size:13px;margin-top:2px}.bonus .chev{margin-left:auto;color:var(--sec)}
+.w{display:flex;flex-direction:column;gap:8px;padding:6px 8px 10px}
+.sec{background:var(--card);border-radius:22px;padding:16px 8px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{position:relative;overflow:hidden;border-radius:14px;background:var(--el);cursor:pointer}
 .slot img{display:block;width:100%;height:100%;object-fit:cover}
-.mban{aspect-ratio:686/290}.tile{aspect-ratio:1}
-.slot .safe{position:absolute;inset:8%;border:1px dashed #f91155;display:none;pointer-events:none}
+.mban{aspect-ratio:686/290;margin:0 8px}.tile{aspect-ratio:1}
+.slot .safe{position:absolute;inset:8%;border:1px dashed var(--pink);display:none;pointer-events:none}
 .showsafe .slot .safe{display:block}
-.slot .tag{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font:600 10px/1 system-ui;padding:4px 6px;border-radius:6px;pointer-events:none;display:none}
-.showtags .slot .tag{display:block}
-.slot.pick .tag{background:#005bff}
-.chips{display:flex;gap:6px;padding:4px 16px 12px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips span{white-space:nowrap;background:#f2f5f9;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:500}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;padding:0 16px 24px}
-.card .ph{aspect-ratio:3/4;border-radius:12px;background:#f2f5f9 center/cover}
+.slot .tag{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font:600 10px/1 system-ui;padding:4px 6px;border-radius:6px;pointer-events:none;display:none}
+.showtags .slot .tag{display:block}.slot.pick .tag{background:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;padding:8px 16px 24px}
+.card .ph{aspect-ratio:3/4;border-radius:12px;background:var(--el) center/cover}
 .card b{display:block;margin-top:6px;font-size:17px;color:#10c44c}
 .card p{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .btn{margin-top:8px;background:#005bff;color:#fff;text-align:center;border-radius:10px;padding:8px;font-size:13px;font-weight:600}
+.card .btn{margin-top:8px;background:var(--blue);color:#fff;text-align:center;border-radius:10px;padding:8px;font-size:13px;font-weight:600}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.tabs div{max-width:480px;margin:0 auto;display:flex;justify-content:space-around;color:var(--sec)}
+.tabs .on{color:var(--blue)}.tabs i{position:relative}.tabs em{position:absolute;top:-8px;right:-14px;background:var(--pink);color:#fff;font:700 11px/1 system-ui;font-style:normal;padding:3px 6px;border-radius:9px}
 /* шторка */
 .sheet{position:fixed;inset:0;z-index:40;display:none}.sheet.open{display:block}
-.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.pn{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.pn{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;background:var(--card);border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 .pn h3{font-size:18px;margin:2px 4px 10px;display:flex;justify-content:space-between;align-items:center}
 .pn h3 button{font-size:14px;font-weight:600;color:#005bff;min-height:40px;padding:0 6px}
-.pn h4{font-size:12px;color:#707f8d;margin:14px 4px 8px;font-weight:600}
+.pn h4{font-size:12px;color:var(--sec);margin:14px 4px 8px;font-weight:600}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opt{border-radius:10px;overflow:hidden;background:#f2f5f9;text-align:left;border:2px solid transparent}
+.opt{border-radius:10px;overflow:hidden;background:var(--el);text-align:left;border:2px solid transparent}
 .opt.on{border-color:#005bff}
 .opt img{display:block;width:100%;aspect-ratio:686/290;object-fit:cover}
 .opt span{display:block;padding:6px 8px;font-size:12px;line-height:1.3}
 .up{display:flex;align-items:center;justify-content:center;min-height:64px;border:1px dashed #b7c0ca;color:#005bff;font-weight:600}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:4px}
-.tools label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:40px;padding:0 10px;border-radius:10px;background:#f2f5f9}
+.tools label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:40px;padding:0 10px;border-radius:10px;background:var(--el)}
 .tools input{width:18px;height:18px;accent-color:#005bff}
-.tools button{min-height:40px;padding:0 12px;border-radius:10px;background:#f2f5f9;font-size:14px;font-weight:600}
+.tools button{min-height:40px;padding:0 12px;border-radius:10px;background:var(--el);font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="nav"><span class="back">‹</span><span class="s">Искать в магазине</span><button class="tg" id="menu">Настройки</button></div>
-  <div class="head"><div class="av" id="logo"></div><div><div class="nm">DAGI DOO</div><div class="sub">Магазин · ★ 4,8 · 7 892 отзыва</div></div></div>
-  <div class="btns"><span class="p">Подписаться</span><span>Написать</span></div>
-  <div class="w" id="w"><p style="padding:30px 0;color:#707f8d">Загружаю…</p></div>
-  <div class="chips"><span>Каталог</span><span>Доставка</span><span>Цена</span><span>Тип</span><span>Цвет</span><span>Размер</span></div>
-  <div class="grid" id="grid"></div>
+ <div class="top">
+  <div class="nav"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+   <span class="s"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Искать в Магазине</span>
+   <button class="ic" id="menu" aria-label="Настройки"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13 5l8 7-8 7v-4c-5 0-8 1.5-10 5 0-6 3-10 10-11z"/></svg></button>
+   <span class="ic" style="color:#f6408d"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg></span></div>
+  <div class="head"><div class="av" id="logo"></div><div><div class="nm">DAGI DOO <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill="#8b7bff" d="M3 8l4.5 3L12 4l4.5 7L21 8l-2 11H5z"/></svg></div><div class="sub">Магазин</div></div>
+   <span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".35"/><rect x="11" y="10" width="2" height="7" rx="1" fill="var(--card)"/><circle cx="12" cy="7.3" r="1.3" fill="var(--card)"/></svg></span></div>
+  <div class="stats">
+   <div><b><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill="#f5a623" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>4,8</b><small>7939 отзывов</small></div>
+   <div><b><span style="width:18px;height:18px;border-radius:5px;background:#7b61ff;display:inline-block"></span>500</b><small>Бонусов</small></div>
+   <div><b><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 7l6-4 6 4v9l-6 5-6-5z" opacity=".6"/></svg>28,1K</b><small>Заказов</small></div>
+   <div><b><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" opacity=".6"/></svg>2042</b><small>Нравится</small></div></div>
+  <div class="cat"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.5" opacity=".6"/><rect x="13" y="3" width="8" height="8" rx="2.5" opacity=".6"/><rect x="3" y="13" width="8" height="8" rx="2.5" opacity=".6"/><rect x="13" y="13" width="8" height="8" rx="2.5" opacity=".6"/></svg>Каталог</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v11H9l-5 4z"/></svg></span></div>
+ </div>
+ <div class="bonus"><span class="bi"></span><div><b>У вас 500 бонусов</b><small>Потратьте, иначе сгорят</small></div><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
+ <div class="w" id="w"><p style="padding:30px 8px;color:var(--sec)">Загружаю…</p></div>
+ <div class="grid" id="grid"></div>
 </div>
+<nav class="tabs"><div>
+ <i class="on"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2h-3v-6H9v6H6a2 2 0 0 1-2-2z"/></svg></i>
+ <i><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="11" cy="13" r="7" opacity=".85"/><path d="M13 6c1-2 3-3 5-3" stroke="currentColor" stroke-width="2" fill="none"/></svg></i>
+ <i><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" opacity=".85"/><path d="M10 7h3a2.5 2.5 0 0 1 0 5h-3V7zm0 5v5M8.5 14.5h5" stroke="var(--card)" stroke-width="1.8" fill="none"/></svg></i>
+ <i><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg></i>
+ <i><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h18l-2 11H5z"/><path d="M8 9l4-6 4 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><em>28</em></i>
+ <i><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5" opacity=".85"/><circle cx="12" cy="9.5" r="3.2" fill="var(--card)"/><path d="M6.5 18a6 6 0 0 1 11 0" fill="var(--card)"/></svg></i>
+</div></nav>
 <div class="sheet" id="sheet"><div class="bg"></div><div class="pn" id="pn"></div></div>
 <input type="file" id="file" accept="image/*" hidden>
 <script>
@@ -88,7 +118,7 @@ const slot = (cls, s, b) => `<div class="slot ${cls}${b && (pick[b.k] || own[b.k
 function render(){
   document.getElementById('logo').style.backgroundImage = `url('${cur('logo')}')`;
   document.getElementById('w').innerHTML = LAYOUT.map(b => Array.isArray(b.cur)
-    ? `<div class="r2">${b.cur.map(c => slot('tile', cur(c))).join('')}</div>`
+    ? `<div class="sec"><div class="r2">${b.cur.map(c => slot('tile', cur(c))).join('')}</div></div>`
     : slot('mban', src(b), b)).join('');
   document.getElementById('grid').innerHTML = GOODS.map(g => `<div class="card"><div class="ph" style="background-image:url('${esc(cur(g[0]))}')"></div><b>${g[1]} ₽</b><p>${esc(g[2])}</p><div class="btn">Завтра</div></div>`).join('');
 }
@@ -106,6 +136,7 @@ function openSlot(k){
 function openMenu(){
   target = null;
   pn.innerHTML = `<h3>Настройки<button data-close>Закрыть</button></h3><div class="tools">
+    <label><input type="checkbox" id="cLight"${document.body.classList.contains('light') ? ' checked' : ''}> светлая тема</label>
     <label><input type="checkbox" id="cSafe"${document.body.classList.contains('showsafe') ? ' checked' : ''}> поля 8%</label>
     <label><input type="checkbox" id="cTags"${document.body.classList.contains('showtags') ? ' checked' : ''}> подписи слотов</label>
     <button data-reset>Сбросить выбор</button></div>
@@ -113,6 +144,7 @@ function openMenu(){
   sheet.classList.add('open');
 }
 pn.addEventListener('change', e => {
+  if (e.target.id === 'cLight') document.body.classList.toggle('light', e.target.checked);
   if (e.target.id === 'cSafe') document.body.classList.toggle('showsafe', e.target.checked);
   if (e.target.id === 'cTags') document.body.classList.toggle('showtags', e.target.checked);
 });
