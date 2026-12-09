@@ -139,5 +139,43 @@
    "label": "лоферы клуб",
    "src": "img/v19.jpg"
   }
+ ],
+ "tiles": [
+  {
+   "id": "tv0",
+   "group": "Плитки v9",
+   "label": "ботинки · челси, плед",
+   "src": "img/tv0.jpg"
+  },
+  {
+   "id": "tv1",
+   "group": "Плитки v9",
+   "label": "ботинки · зима, снег",
+   "src": "img/tv1.jpg"
+  },
+  {
+   "id": "tv2",
+   "group": "Плитки v9",
+   "label": "туфли · ковёр",
+   "src": "img/tv2.jpg"
+  },
+  {
+   "id": "tv3",
+   "group": "Плитки v9",
+   "label": "ботинки · замша, пробка",
+   "src": "img/tv3.jpg"
+  },
+  {
+   "id": "tv4",
+   "group": "Плитки v9",
+   "label": "лоферы · бархат",
+   "src": "img/tv4.jpg"
+  },
+  {
+   "id": "tv5",
+   "group": "Плитки v9",
+   "label": "кроссовки · травертин",
+   "src": "img/tv5.jpg"
+  }
  ]
 }

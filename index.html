@@ -124,6 +124,7 @@ const BAN = ['b1','b2','b3','b4'], TILES = ['t1a','t1b','t2a','t2b'];
 function slides(k, isTile){
   const L = [{src:cur(k), label:'текущий'}];
   if (!isTile) D.variants.forEach(v => L.push({src:v.src, label:v.group + ' · ' + v.label}));
+  if (isTile) (D.tiles||[]).forEach(v => L.push({src:v.src, label:v.group + ' · ' + v.label}));
   (isTile ? TILES : BAN).filter(x => x !== k).forEach(x => L.push({src:cur(x), label:'текущий ' + x}));
   (own[k] || []).forEach(u => L.push({src:u, label:'своя'}));
   return L;
