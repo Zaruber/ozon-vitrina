@@ -1,0 +1,143 @@
+{
+ "current": {
+  "b1": "img/b1.jpg",
+  "t1a": "img/t1a.jpg",
+  "t1b": "img/t1b.jpg",
+  "b2": "img/b2.jpg",
+  "t2a": "img/t2a.jpg",
+  "t2b": "img/t2b.jpg",
+  "b3": "img/b3.jpg",
+  "b4": "img/b4.jpg",
+  "logo": "img/logo.jpg",
+  "p01": "img/p01.jpg",
+  "p02": "img/p02.jpg",
+  "p03": "img/p03.jpg",
+  "p04": "img/p04.jpg",
+  "p05": "img/p05.jpg",
+  "p06": "img/p06.jpg",
+  "p07": "img/p07.jpg",
+  "p08": "img/p08.jpg"
+ },
+ "variants": [
+  {
+   "id": "v00",
+   "group": "Утверждено",
+   "label": "Новогодняя коллекция (слот 01)",
+   "src": "img/v00.jpg"
+  },
+  {
+   "id": "v01",
+   "group": "Утверждено",
+   "label": "Корпоратив K1 (слот 03)",
+   "src": "img/v01.jpg"
+  },
+  {
+   "id": "v02",
+   "group": "Slavic · LuxesTenebris",
+   "label": "лавка три пары",
+   "src": "img/v02.jpg"
+  },
+  {
+   "id": "v03",
+   "group": "Slavic · LuxesTenebris",
+   "label": "деревня ботинки",
+   "src": "img/v03.jpg"
+  },
+  {
+   "id": "v04",
+   "group": "Slavic · LuxesTenebris",
+   "label": "стол туфли",
+   "src": "img/v04.jpg"
+  },
+  {
+   "id": "v05",
+   "group": "Slavic · LuxesTenebris",
+   "label": "ёлка лоферы",
+   "src": "img/v05.jpg"
+  },
+  {
+   "id": "v06",
+   "group": "Slavic · Lavka 2021",
+   "label": "лавка три пары",
+   "src": "img/v06.jpg"
+  },
+  {
+   "id": "v07",
+   "group": "Slavic · Lavka 2021",
+   "label": "деревня ботинки",
+   "src": "img/v07.jpg"
+  },
+  {
+   "id": "v08",
+   "group": "Slavic · Lavka 2021",
+   "label": "стол туфли",
+   "src": "img/v08.jpg"
+  },
+  {
+   "id": "v09",
+   "group": "Slavic · Lavka 2021",
+   "label": "ёлка лоферы",
+   "src": "img/v09.jpg"
+  },
+  {
+   "id": "v10",
+   "group": "Slavic · другие шрифты",
+   "label": "лавка, Copperplate",
+   "src": "img/v10.jpg"
+  },
+  {
+   "id": "v11",
+   "group": "Slavic · другие шрифты",
+   "label": "лавка, Stengazeta",
+   "src": "img/v11.jpg"
+  },
+  {
+   "id": "v12",
+   "group": "Old money v6",
+   "label": "библиотека",
+   "src": "img/v12.jpg"
+  },
+  {
+   "id": "v13",
+   "group": "Old money v6",
+   "label": "поместье чб",
+   "src": "img/v13.jpg"
+  },
+  {
+   "id": "v14",
+   "group": "Old money v6",
+   "label": "лошади",
+   "src": "img/v14.jpg"
+  },
+  {
+   "id": "v15",
+   "group": "Old money v6",
+   "label": "автомобиль",
+   "src": "img/v15.jpg"
+  },
+  {
+   "id": "v16",
+   "group": "Old money v6",
+   "label": "лоферы веранда",
+   "src": "img/v16.jpg"
+  },
+  {
+   "id": "v17",
+   "group": "Old money v6",
+   "label": "туфли",
+   "src": "img/v17.jpg"
+  },
+  {
+   "id": "v18",
+   "group": "Old money v6",
+   "label": "ботинки снег",
+   "src": "img/v18.jpg"
+  },
+  {
+   "id": "v19",
+   "group": "Old money v6",
+   "label": "лоферы клуб",
+   "src": "img/v19.jpg"
+  }
+ ]
+}
