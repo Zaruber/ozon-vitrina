@@ -56,6 +56,24 @@
    "src": "img/va3.jpg"
   },
   {
+   "id": "vk0",
+   "group": "Корпоратив · подборка",
+   "label": "паркет, портьера",
+   "src": "img/vk0.jpg"
+  },
+  {
+   "id": "vk1",
+   "group": "Корпоратив · подборка",
+   "label": "мраморная лестница",
+   "src": "img/vk1.jpg"
+  },
+  {
+   "id": "vk2",
+   "group": "Корпоратив · подборка",
+   "label": "бархатный подиум",
+   "src": "img/vk2.jpg"
+  },
+  {
    "id": "v02",
    "group": "Slavic · LuxesTenebris",
    "label": "лавка три пары",
