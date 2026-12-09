@@ -34,11 +34,17 @@ svg{display:block}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .slot{position:relative;overflow:hidden;border-radius:14px;background:var(--el);cursor:pointer}
 .slot img{display:block;width:100%;height:100%;object-fit:cover}
+.car{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.it{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.it.add{display:grid;place-items:center;background:var(--el)}.it.add button{padding:12px 16px;border-radius:12px;border:1px dashed var(--sec);color:var(--blue);font-weight:600}
+.cnt{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.55);color:#fff;font:600 10px/1 system-ui;padding:4px 6px;border-radius:8px;pointer-events:none}
 .mban{aspect-ratio:686/290;margin:0 8px}.tile{aspect-ratio:1}
 .slot .safe{position:absolute;inset:8%;border:1px dashed var(--pink);display:none;pointer-events:none}
 .showsafe .slot .safe{display:block}
 .slot .tag{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font:600 10px/1 system-ui;padding:4px 6px;border-radius:6px;pointer-events:none;display:none}
-.showtags .slot .tag{display:block}.slot.pick .tag{background:var(--blue)}
+.showtags .slot .tag{display:block}
+.slot .tag{left:6px;right:auto;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;padding:8px 16px 24px}
 .card .ph{aspect-ratio:3/4;border-radius:12px;background:var(--el) center/cover}
 .card b{display:block;margin-top:6px;font-size:17px;color:#10c44c}
@@ -106,41 +112,53 @@ const LAYOUT = [
   {k:'b3', t:'mban', cur:'b3', name:'Баннер 3'},
   {k:'b4', t:'mban', cur:'b4', name:'Баннер 4'}];
 const GOODS = [['p01','3 672','Ботинки челси мужские демисезонные'],['p02','3 376','Ботинки челси мужские'],['p03','2 818','Туфли классические дерби'],['p04','3 387','Ботинки мужские демисезонные'],['p05','2 821','Лоферы классические'],['p06','2 340','Лоферы классические'],['p07','4 351','Ботинки мужские'],['p08','3 210','Лоферы классические']];
-let D = {current:{}, variants:[]}, pick = {}, own = {}, target = null;
-try { pick = JSON.parse(localStorage.getItem('vitrina-pick') || '{}'); } catch(e) {}
-const save = () => { try { localStorage.setItem('vitrina-pick', JSON.stringify(pick)); } catch(e) {} };
+let D = {current:{}, variants:[]}, pos = {}, own = {}, target = null;
+try { pos = JSON.parse(localStorage.getItem('vitrina-pos') || '{}'); } catch(e) {}
+const save = () => { try { localStorage.setItem('vitrina-pos', JSON.stringify(pos)); } catch(e) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cur = n => D.current[n] || '';
-const vby = id => D.variants.find(v => v.id === id);
-const src = b => own[b.k] || (vby(pick[b.k]) || {}).src || cur(b.cur);
-const lab = b => own[b.k] ? 'своя' : (vby(pick[b.k]) || {}).label || 'текущий';
-const slot = (cls, s, b) => `<div class="slot ${cls}${b && (pick[b.k] || own[b.k]) ? ' pick' : ''}"${b ? ` data-k="${b.k}"` : ''}><img alt="" src="${esc(s)}"><div class="safe"></div>${b ? `<div class="tag">${esc(b.name + ' · ' + lab(b))}</div>` : ''}</div>`;
+const BAN = ['b1','b2','b3','b4'], TILES = ['t1a','t1b','t2a','t2b'];
+// слайды окошка: своё текущее → варианты → остальные текущие → свои загруженные
+function slides(k, isTile){
+  const L = [{src:cur(k), label:'текущий'}];
+  if (!isTile) D.variants.forEach(v => L.push({src:v.src, label:v.group + ' · ' + v.label}));
+  (isTile ? TILES : BAN).filter(x => x !== k).forEach(x => L.push({src:cur(x), label:'текущий ' + x}));
+  (own[k] || []).forEach(u => L.push({src:u, label:'своя'}));
+  return L;
+}
+function car(k, cls, isTile){
+  const L = slides(k, isTile);
+  return `<div class="slot ${cls}" data-k="${k}"><div class="car">${L.map((x, i) =>
+    `<div class="it"><img alt="" ${i > 1 ? 'loading="lazy" ' : ''}src="${esc(x.src)}"><div class="tag">${esc(x.label)}</div></div>`).join('')}
+    <div class="it add"><button data-up="${k}">+ своя картинка</button></div></div>
+    <div class="safe"></div><div class="cnt">1/${L.length}</div></div>`;
+}
 function render(){
   document.getElementById('logo').style.backgroundImage = `url('${cur('logo')}')`;
   document.getElementById('w').innerHTML = LAYOUT.map(b => Array.isArray(b.cur)
-    ? `<div class="sec"><div class="r2">${b.cur.map(c => slot('tile', cur(c))).join('')}</div></div>`
-    : slot('mban', src(b), b)).join('');
+    ? `<div class="sec"><div class="r2">${b.cur.map(c => car(c, 'tile', true)).join('')}</div></div>`
+    : car(b.cur, 'mban', false)).join('');
   document.getElementById('grid').innerHTML = GOODS.map(g => `<div class="card"><div class="ph" style="background-image:url('${esc(cur(g[0]))}')"></div><b>${g[1]} ₽</b><p>${esc(g[2])}</p><div class="btn">Завтра</div></div>`).join('');
+  requestAnimationFrame(() => document.querySelectorAll('.slot[data-k]').forEach(s => {
+    const c = s.querySelector('.car'), n = c.children.length - 1, i = Math.min(pos[s.dataset.k] || 0, n - 1);
+    c.scrollLeft = i * c.clientWidth; count(s);
+    let t; c.addEventListener('scroll', () => { count(s); clearTimeout(t); t = setTimeout(() => {
+      pos[s.dataset.k] = Math.round(c.scrollLeft / c.clientWidth); save(); }, 150); }, {passive:true});
+  }));
+}
+function count(s){
+  const c = s.querySelector('.car'), n = c.children.length - 1, i = Math.round(c.scrollLeft / c.clientWidth);
+  s.querySelector('.cnt').textContent = i >= n ? '+' : `${i + 1}/${n}`;
 }
 const sheet = document.getElementById('sheet'), pn = document.getElementById('pn');
 const close = () => sheet.classList.remove('open');
-function openSlot(k){
-  target = k; const b = LAYOUT.find(x => x.k === k);
-  const groups = [...new Set(D.variants.map(v => v.group))];
-  const opt = (id, s, t) => `<button class="opt${(pick[k] || '') === id && !own[k] ? ' on' : ''}" data-id="${id}"><img alt="" loading="lazy" src="${esc(s)}"><span>${esc(t)}</span></button>`;
-  pn.innerHTML = `<h3>${esc(b.name)}<button data-close>Закрыть</button></h3>
-    <div class="opts">${opt('', cur(b.cur), 'Текущий в магазине')}<button class="opt up" data-up>Своя картинка…</button></div>
-    ${groups.map(g => `<h4>${esc(g)}</h4><div class="opts">${D.variants.filter(v => v.group === g).map(v => opt(v.id, v.src, v.label)).join('')}</div>`).join('')}`;
-  sheet.classList.add('open');
-}
 function openMenu(){
-  target = null;
   pn.innerHTML = `<h3>Настройки<button data-close>Закрыть</button></h3><div class="tools">
     <label><input type="checkbox" id="cLight"${document.body.classList.contains('light') ? ' checked' : ''}> светлая тема</label>
     <label><input type="checkbox" id="cSafe"${document.body.classList.contains('showsafe') ? ' checked' : ''}> поля 8%</label>
-    <label><input type="checkbox" id="cTags"${document.body.classList.contains('showtags') ? ' checked' : ''}> подписи слотов</label>
-    <button data-reset>Сбросить выбор</button></div>
-    <p style="margin:12px 4px 0;font-size:13px;color:#707f8d">Нажмите на баннер, чтобы выбрать вариант. Выбор сохраняется на этом телефоне; «своя картинка» — до перезагрузки.</p>`;
+    <label><input type="checkbox" id="cTags"${document.body.classList.contains('showtags') ? ' checked' : ''}> подписи вариантов</label>
+    <button data-reset>Все на текущие</button></div>
+    <p style="margin:12px 4px 0;font-size:13px;color:var(--sec)">Свайпайте баннеры и плитки влево-вправо. Позиция запоминается на этом телефоне; свои картинки — до перезагрузки.</p>`;
   sheet.classList.add('open');
 }
 pn.addEventListener('change', e => {
@@ -150,17 +168,14 @@ pn.addEventListener('change', e => {
 });
 pn.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return close();
-  if (e.target.closest('[data-reset]')) { pick = {}; for (const k in own) delete own[k]; save(); render(); return close(); }
-  if (e.target.closest('[data-up]')) { const f = document.getElementById('file'); f.value = ''; f.click(); return; }
-  const o = e.target.closest('.opt'); if (!o || !target) return;
-  delete own[target];
-  if (o.dataset.id) pick[target] = o.dataset.id; else delete pick[target];
-  save(); render(); close();
+  if (e.target.closest('[data-reset]')) { pos = {}; save(); render(); return close(); }
 });
 sheet.querySelector('.bg').onclick = close;
+document.getElementById('w').addEventListener('click', e => { const u = e.target.closest('[data-up]'); if (!u) return;
+  target = u.dataset.up; const f = document.getElementById('file'); f.value = ''; f.click(); });
 document.getElementById('file').onchange = e => { const f = e.target.files[0]; if (!f || !f.type.startsWith('image/')) return;
-  own[target] = URL.createObjectURL(f); render(); close(); };
-document.getElementById('w').addEventListener('click', e => { const s = e.target.closest('.slot[data-k]'); if (s) openSlot(s.dataset.k); });
+  (own[target] = own[target] || []).push(URL.createObjectURL(f));
+  pos[target] = slides(target, TILES.includes(target)).length - 1; render(); };
 document.getElementById('menu').onclick = openMenu;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 fetch('variants.json').then(r => r.json()).then(j => { D = j; render(); })
